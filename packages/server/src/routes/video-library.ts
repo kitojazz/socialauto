@@ -174,7 +174,7 @@ async function scanForVideos(dirPath: string): Promise<Array<{
         count++;
       }
     }
-  } catch (error) {
+  } catch {
     // Ignore errors (permission denied, etc.)
   }
 
