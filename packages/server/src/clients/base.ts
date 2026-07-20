@@ -1,7 +1,3 @@
-import pino from 'pino';
-
-const logger = pino({ name: 'api-client' });
-
 // ============================================================================
 // Types
 // ============================================================================
@@ -185,7 +181,7 @@ export abstract class BaseApiClient {
         
         if (attempt < this.retryConfig.attempts) {
           const delay = this.calculateDelay(attempt);
-          logger.warn({ attempt, delay, error: lastError.message }, 'Request failed, retrying...');
+          console.warn({ attempt, delay, error: lastError.message }, 'Request failed, retrying...');
           await this.sleep(delay);
         }
       }

@@ -4,6 +4,9 @@ import rateLimit from '@fastify/rate-limit';
 import { config } from './config/index.js';
 import { createDatabase, type DrizzleDB } from './db/index.js';
 import { TokenManager } from './auth/token-manager.js';
+import { YouTubeClient } from './clients/youtube.js';
+import { InstagramClient } from './clients/instagram.js';
+import { TikTokClient } from './clients/tiktok.js';
 import { apiKeyAuth, corsOptions, rateLimitOptions } from './middleware/index.js';
 import { postsRoutes } from './routes/posts.js';
 import { accountsRoutes } from './routes/accounts.js';
@@ -110,6 +113,9 @@ declare module 'fastify' {
     db: DrizzleDB;
     tokenManager: TokenManager;
     config: typeof config;
+    youtube: typeof YouTubeClient;
+    instagram: typeof InstagramClient;
+    tiktok: typeof TikTokClient;
   }
 }
 
