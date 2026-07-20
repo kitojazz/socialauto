@@ -1,0 +1,142 @@
+export const kpiData = [
+  {
+    id: 1,
+    label: 'Alcance Total',
+    value: '284.7K',
+    change: +12.4,
+    sparkline: [42, 38, 55, 47, 63, 58, 72, 68, 81, 76, 89, 94],
+    color: 'neon-purple',
+    icon: 'eye',
+  },
+  {
+    id: 2,
+    label: 'Conversión Lead Magnet',
+    value: '4.8%',
+    change: +2.1,
+    sparkline: [3.1, 3.4, 3.2, 3.8, 4.0, 3.7, 4.2, 4.5, 4.3, 4.6, 4.7, 4.8],
+    color: 'neon-cyan',
+    icon: 'funnel',
+  },
+  {
+    id: 3,
+    label: 'Horas Automatizadas',
+    value: '47.2h',
+    change: +8.6,
+    sparkline: [28, 31, 33, 35, 38, 36, 40, 42, 44, 43, 46, 47.2],
+    color: 'neon-green',
+    icon: 'bot',
+  },
+  {
+    id: 4,
+    label: 'Facturación / ROI',
+    value: '$3,240',
+    change: +18.7,
+    sparkline: [1200, 1400, 1350, 1600, 1800, 1750, 2100, 2400, 2600, 2800, 3050, 3240],
+    color: 'neon-yellow',
+    icon: 'dollar',
+  },
+]
+
+export const engagementData = [
+  { name: 'Lun', engagement: 4.2, tiempo: 3.5, views: 12400 },
+  { name: 'Mar', engagement: 3.8, tiempo: 4.0, views: 10200 },
+  { name: 'Mié', engagement: 5.1, tiempo: 2.8, views: 18600 },
+  { name: 'Jue', engagement: 4.7, tiempo: 3.2, views: 15800 },
+  { name: 'Vie', engagement: 6.3, tiempo: 2.5, views: 24100 },
+  { name: 'Sáb', engagement: 3.5, tiempo: 4.5, views: 8900 },
+  { name: 'Dom', engagement: 2.9, tiempo: 5.0, views: 7200 },
+]
+
+export const aiInsights = [
+  {
+    id: 1,
+    type: 'hook',
+    title: 'Gancho sugerido para reciclar',
+    content: '"3 automatizaciones que me ahorraron 10h/semana" — tu post del martes tuvo 2.3x más engagement que el promedio.',
+    action: 'Generar variaciones',
+  },
+  {
+    id: 2,
+    type: 'directive',
+    title: 'Directiva de edición',
+    content: 'Tus videos < 60s retienen 40% más en los primeros 3s. Corta la intro del próximo script — empieza con el resultado, no con la explicación.',
+    action: 'Aplicar al próximo post',
+  },
+  {
+    id: 3,
+    type: 'timing',
+    title: 'Timing óptimo detectado',
+    content: 'Tu audiencia responde 2.8x mejor entre 19:00-21:00. Programá tu próximo post para las 19:30.',
+    action: 'Reprogramar',
+  },
+]
+
+export const contentTable = [
+  {
+    id: 1,
+    title: '5 Herramientas de Automatización 2026',
+    platform: 'YouTube',
+    status: 'published',
+    impact: 'high',
+    views: 24100,
+    engagement: '6.3%',
+    date: '2026-07-10',
+  },
+  {
+    id: 2,
+    title: 'Mi Setup de Producción Completo',
+    platform: 'Instagram',
+    status: 'scheduled',
+    impact: 'medium',
+    views: null,
+    engagement: null,
+    date: '2026-07-14',
+  },
+  {
+    id: 3,
+    title: 'Tutorial: n8n desde Cero',
+    platform: 'TikTok',
+    status: 'publishing',
+    impact: 'high',
+    views: null,
+    engagement: null,
+    date: '2026-07-13',
+  },
+  {
+    id: 4,
+    title: 'Newsletter: Stack Tech del Mes',
+    platform: 'Email',
+    status: 'draft',
+    impact: 'low',
+    views: null,
+    engagement: null,
+    date: null,
+  },
+  {
+    id: 5,
+    title: 'Review: Cursor AI para Devs',
+    platform: 'YouTube',
+    status: 'failed',
+    impact: 'medium',
+    views: 8900,
+    engagement: '3.5%',
+    date: '2026-07-08',
+  },
+  {
+    id: 6,
+    title: 'Thread: 10 APIs Gratis para Automatizar',
+    platform: 'Twitter',
+    status: 'published',
+    impact: 'high',
+    views: 18600,
+    engagement: '5.1%',
+    date: '2026-07-11',
+  },
+]
+
+export const webhookActions = {
+  distribute: { label: 'Distribuir en múltiples redes', icon: 'share' },
+  newsletter: { label: 'Generar newsletter', icon: 'mail' },
+  recycle: { label: 'Reciclar como hilo', icon: 'refresh' },
+  analytics: { label: 'Ver analytics detallado', icon: 'chart' },
+}
