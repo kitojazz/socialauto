@@ -144,9 +144,18 @@ Todo está en un solo `npm install && npm run dev`. Sin configuraciones raras.
 
 ---
 
-## Roadmap
+## Documentación
 
-Cosas que faltan por hacer: ver [ROADMAP.md](./ROADMAP.md)
+- [Roadmap](./ROADMAP.md) — qué falta por hacer
+- [Arquitectura](./docs/ARCHITECTURE.md) — cómo está organizado el sistema
+- [Patrones de diseño](./docs/PATTERNS.md) — patrones que usamos en el código
+- [Guía de estilo](./docs/STYLE.md) — cómo escribimos código
+
+---
+
+## Para desarrolladores
+
+Si querés contribuir o entender el código, empezá por [AGENTS.md](./AGENTS.md). Ahí está todo lo que necesitás saber para trabajar con el proyecto.
 
 ---
 
