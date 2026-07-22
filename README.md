@@ -1,154 +1,155 @@
 # SocialAuto
 
-Automatizacion de publicaciones para Instagram, TikTok y YouTube.
+Tu dashboard para manejar todas tus redes sociales en un solo lugar.
 
-## Requisitos
+Conectá YouTube, Instagram (y próximamente TikTok) desde una sola app. Mirá tus estadísticas, seguidores, y publicaciones sin tener que abrir 10 pestañas diferentes.
 
-- Node.js 20+
-- npm 10+
-- Cuentas de desarrollador en cada plataforma (opcional)
+---
 
-## Setup
+## Qué necesitás
 
-### 1. Instalar dependencias
+- [Node.js](https://nodejs.org/) (versión 20 o más nueva) — descargalo desde nodejs.org
+- npm (ya viene con Node.js)
+- Una computadora con macOS, Windows o Linux
+
+Eso es todo. No necesitás Redis, Docker, ni nada raro.
+
+---
+
+## Cómo se prende
+
+### 1. Descargá el proyecto
+
+```bash
+git clone https://github.com/kitojazz/socialauto.git
+cd socialauto
+```
+
+### 2. Instalá todo
 
 ```bash
 npm install
 ```
 
-### 2. Configurar variables de entorno
+Esto tarda un par de minutos la primera vez. Tranqui.
+
+### 3. Configurá tu archivo `.env`
 
 ```bash
 cd packages/server
 cp .env.example .env
 ```
 
-Editar `.env` con tus credenciales:
+Abrí el archivo `.env` con cualquier editor (VS Code, Bloc de notas, lo que tengas). Ahí van tus credenciales cuando las tengas.
 
-```env
-# Seguridad
-LOCAL_API_KEY=tu-api-key-secreta
+> **No tenés credenciales?** No pasa nada. Podés usar la app sin conectar cuentas. El archivo `.env` ya viene con valores por defecto que funcionan.
 
-# OAuth (opcional - solo para conectar cuentas)
-YOUTUBE_CLIENT_ID=
-YOUTUBE_CLIENT_SECRET=
-INSTAGRAM_CLIENT_ID=
-INSTAGRAM_CLIENT_SECRET=
-TIKTOK_CLIENT_KEY=
-TIKTOK_CLIENT_SECRET=
+### 4. Prendé todo
 
-# Ngrok (para callbacks OAuth en desarrollo)
-NGROK_URL=http://localhost:4040
-```
-
-### 3. Arrancar el servidor
+Desde la carpeta raíz del proyecto:
 
 ```bash
-# Desarrollo (server + client)
 npm run dev
-
-# Solo server
-npm run dev:server
-
-# Solo client
-npm run dev:client
 ```
 
-### 4. Abrir en el navegador
+Listo. Se prenden dos cosas:
+- El **servidor** en `http://localhost:3026`
+- La **página** en `http://localhost:5173`
 
-```
-http://localhost:5173
-```
+Abrí `http://localhost:5173` en tu navegador y vas a ver el dashboard.
 
-## API Endpoints
+---
 
-Todos los endpoints (excepto `/health`) requieren header `x-api-key`.
+## Qué tiene el dashboard
 
-| Metodo | Endpoint | Descripcion |
-|--------|----------|-------------|
-| GET | `/health` | Health check |
-| GET | `/api/v1/posts` | Listar posts |
-| POST | `/api/v1/posts` | Crear post |
-| GET | `/api/v1/posts/:id` | Obtener post |
-| PUT | `/api/v1/posts/:id` | Actualizar post |
-| DELETE | `/api/v1/posts/:id` | Eliminar post |
-| POST | `/api/v1/posts/:id/publish` | Publicar post |
-| POST | `/api/v1/posts/:id/schedule` | Programar post |
-| GET | `/api/v1/accounts` | Listar cuentas |
-| GET | `/api/v1/accounts/platforms` | Plataformas disponibles |
-| GET | `/api/v1/dashboard` | Datos del dashboard |
-| GET | `/api/v1/calendar` | Eventos del calendario |
-| GET | `/api/v1/video_library/suggested` | Carpetas sugeridas |
-| GET | `/api/v1/video_library/browse` | Explorar archivos |
+- **Vistas de YouTube** — cuántas personas vieron tus videos
+- **Seguidores** — cuánta gente te sigue en cada red
+- **Posts recientes** — tus últimos videos y publicaciones con sus likes y comentarios
+- **Filtros por plataforma** — elegí si querés ver YouTube, Instagram, o todo junto
 
-## Configurar Apps de Desarrollador
+Todo se actualiza en tiempo real cada vez que entrás.
 
-### Instagram
+---
 
-1. Ir a [developers.facebook.com](https://developers.facebook.com)
-2. Crear nueva app -> "Manage Instagram business"
-3. Agregar producto "Instagram"
-4. Configurar OAuth redirect URI: `http://localhost:3026/auth/instagram/callback`
-5. Copiar App ID y App Secret
+## Cómo conectar tu YouTube
 
-### TikTok
+1. Andá a [console.cloud.google.com](https://console.cloud.google.com)
+2. Creá un proyecto nuevo (o usá uno existente)
+3. Andá a "APIs y servicios" → "Habilitar APIs"
+4. Buscá **YouTube Data API v3** y activala
+5. Andá a "Credenciales" → "Crear credenciales" → "ID de cliente de OAuth 2.0"
+6. Tipo de app: **Aplicación de escritorio**
+7. Copiá el **Client ID** y **Client Secret**
+8. Pegalos en tu archivo `.env`:
+   ```
+   YOUTUBE_CLIENT_ID=lo-que-copiaste
+   YOUTUBE_CLIENT_SECRET=lo-que-copiaste
+   ```
+9. Reiniciá el servidor (Ctrl+C y `npm run dev` de nuevo)
+10. Andá a la página de Cuentas en el dashboard y hacé click en "Conectar YouTube"
 
-1. Ir a [developers.tiktok.com](https://developers.tiktok.com)
-2. Crear nueva app
-3. Agregar "Content Posting API"
-4. Configurar redirect URI: `http://localhost:3026/auth/tiktok/callback`
-5. Copiar Client Key y Client Secret
+---
 
-### YouTube
+## Cómo conectar tu Instagram
 
-1. Ir a [console.cloud.google.com](https://console.cloud.google.com)
-2. Crear proyecto -> habilitar YouTube Data API v3
-3. Configurar OAuth consent screen
-4. Crear OAuth 2.0 credentials (Desktop app)
-5. Copiar Client ID y Client Secret
+1. Andá a [developers.facebook.com](https://developers.facebook.com)
+2. Creá una app nueva (tipo Business)
+3. Agregá el producto **Facebook Login**
+4. En la config de Facebook Login, agregá esta URL de redirect:
+   ```
+   http://localhost:3026/auth/instagram/callback
+   ```
+5. Andá a **Dashboard** → **Use Cases** → **Customize** en "Authenticate and request data from users with Facebook Login"
+6. Agregá los permisos: `instagram_basic` y `pages_show_list`
+7. Copiá el **App ID** y **App Secret**
+8. Pegalos en tu `.env`:
+   ```
+   INSTAGRAM_CLIENT_ID=lo-que-copiaste
+   INSTAGRAM_CLIENT_SECRET=lo-que-copiaste
+   ```
+9. Reiniciá el servidor
+10. Conectá desde el dashboard
 
-## Arquitectura
+> **Importante:** Tu cuenta de Instagram tiene que ser **Business** o **Creator** y estar conectada a una **Página de Facebook**. Si es cuenta personal, no va a funcionar.
 
-```
-packages/
-├── server/              # Fastify + Drizzle ORM + SQLite
-│   ├── src/
-│   │   ├── auth/        # TokenManager + OAuth state
-│   │   ├── clients/     # YouTube, Instagram, TikTok API clients
-│   │   ├── config/      # Environment config
-│   │   ├── db/          # Drizzle schema + connection
-│   │   ├── middleware/   # API key, CORS, rate limit
-│   │   ├── platforms/   # Platform registry
-│   │   └── routes/      # REST API routes
-│   └── drizzle/         # SQL migrations
-└── client/              # React + Vite + Tailwind
-    └── src/
-        ├── components/  # UI components
-        └── pages/       # Page components
-```
+---
 
-## Comandos Utiles
+## Si algo falla
 
-```bash
-# Typecheck
-npm run typecheck
+**"No puedo abrir localhost:5173"**
+→ Asegurate de que `npm run dev` esté corriendo. Si no, prendelo.
 
-# Lint
-npm run lint
+**"Fallo al conectar Instagram/YouTube"**
+→ Revisá que tus Client ID y Client Secret estén bien copiados en el `.env`. No hay espacios de más ni caracteres raros.
 
-# Build
-npm run build
+**"El servidor no arranca"**
+→ Fijate que estés en la carpeta raíz del proyecto y que tengas Node.js 20+ instalado. Verificá con `node --version`.
 
-# Database
-npm run db:generate --workspace=packages/server
-npm run db:migrate --workspace=packages/server
-npm run db:studio --workspace=packages/server
+**"No veo mis datos del dashboard"**
+→ Los datos se cargan cuando entrás a la página. Refrescá con F5.
 
-# Production
-npm run build
-npm run start
-```
+---
+
+## Qué tecnología usa esto
+
+Si te interesa saber qué hay por debajo (no es obligatorio):
+
+- **Fastify** — el servidor que maneja las peticiones
+- **React** — la parte visual de la página
+- **SQLite** — la base de datos (un archivo, sin instalar nada)
+- **Tailwind** — para que todo se vea bien sin diseñar desde cero
+- **Vite** — para que la página se prenda rápido
+
+Todo está en un solo `npm install && npm run dev`. Sin configuraciones raras.
+
+---
+
+## Roadmap
+
+Cosas que faltan por hacer: ver [ROADMAP.md](./ROADMAP.md)
+
+---
 
 ## License
 
-MIT
+MIT — hacé lo que quieras con esto.

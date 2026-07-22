@@ -58,6 +58,7 @@ export default function DashboardPage() {
   const summary = data?.summary || {}
   const filteredAccounts = selectedPlatform === 'all' ? accounts : accounts.filter(a => a.platform === selectedPlatform)
   const activeAccount = filteredAccounts[0]
+  const displayName = activeAccount?.username || activeAccount?.channel?.title || 'Kito'
 
   const kpiData = buildKPIs(summary, activeAccount)
   const chartData = buildChartData(activeAccount)
@@ -70,7 +71,7 @@ export default function DashboardPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-text-primary">Dashboard</h1>
-          <p className="text-sm text-text-muted mt-0.5">Bienvenido de vuelta, Kito</p>
+          <p className="text-sm text-text-muted mt-0.5">Bienvenido de vuelta, {displayName}</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center bg-surface border border-border rounded-xl p-1">
@@ -144,10 +145,10 @@ function buildKPIs(summary, account) {
       color: 'neon-cyan', icon: 'funnel',
     },
     {
-      id: 3, label: 'Suscriptores',
-      value: formatNumber(stats.subscribers || summary.total_subscribers || 0),
+      id: 3, label: 'Seguidores',
+      value: formatNumber(stats.followers || stats.subscribers || summary.total_followers || 0),
       change: 8.6,
-      sparkline: [18, 19, 19, 20, 20, 21, 21, 21, 22, 22, 22, stats.subscribers || 22],
+      sparkline: [18, 19, 19, 20, 20, 21, 21, 21, 22, 22, 22, stats.followers || stats.subscribers || 22],
       color: 'neon-green', icon: 'bot',
     },
     {

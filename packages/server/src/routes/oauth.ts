@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { eq } from 'drizzle-orm';
 import { accounts } from '../db/schema.js';
 import { BaseApiClient } from '../clients/base.js';
+import { YouTubeClient } from '../clients/youtube.js';
 import { validateOAuthState } from '../auth/oauth-state.js';
 
 // ============================================================================
@@ -287,16 +288,18 @@ export async function oauthRoutes(app: FastifyInstance): Promise<void> {
         return reply.redirect(`${frontendUrl}/accounts?oauth_error=Token exchange failed`);
       }
 
-      // Get user info from Google
-      const userInfoResponse = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
-        headers: { Authorization: `Bearer ${tokenResponse.data.access_token}` },
-      });
+      // Get channel info from YouTube API (uses youtube.upload scope, no extra scope needed)
+      const ytClient = new YouTubeClient(tokenResponse.data.access_token);
+      const channelResponse = await ytClient.getChannelInfo();
 
-      if (!userInfoResponse.ok) {
-        return reply.redirect(`${frontendUrl}/accounts?oauth_error=Failed to get user info`);
+      if (!channelResponse.ok) {
+        return reply.redirect(`${frontendUrl}/accounts?oauth_error=Failed to get channel info`);
       }
 
-      const userInfo = await userInfoResponse.json() as { id: string; name: string; email: string };
+      const userInfo = {
+        id: channelResponse.data.id,
+        name: channelResponse.data.title,
+      };
 
       // Save or update account
       const existingAccount = await app.db

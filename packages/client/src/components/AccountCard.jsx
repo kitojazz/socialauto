@@ -64,6 +64,15 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
 
   const Icon = config.icon
   const isConnected = platformData.connected
+  const account = platformData.account || platformData
+  const username = account.username || platformData.username || '—'
+  const accountId = account.id || platformData.accountId
+  const createdAt = account.created_at || account.tokenExpiresAt || null
+
+  // Token status
+  const tokenExpires = account.tokenExpiresAt ? new Date(account.tokenExpiresAt) : null
+  const expired = tokenExpires ? tokenExpires < new Date() : false
+  const expires_soon = tokenExpires ? !expired && (tokenExpires.getTime() - Date.now()) < 7 * 24 * 60 * 60 * 1000 : false
 
   // Wide card for individual platform tabs
   if (variant === 'wide') {
@@ -88,7 +97,7 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
               </div>
             </div>
             {isConnected ? (
-              <TokenBadge expired={platformData.account.expired} expires_soon={platformData.account.expires_soon} />
+              <TokenBadge expired={expired} expires_soon={expires_soon} />
             ) : (
               <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-3 text-text-muted text-[10px] font-bold">
                 Desconectado
@@ -102,17 +111,17 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
               <div className="grid grid-cols-3 gap-4 mb-6">
                 <div className="bg-surface-2 rounded-xl p-4">
                   <p className="text-[11px] text-text-muted font-medium uppercase tracking-wide">Usuario</p>
-                  <p className="text-sm font-bold text-text-primary mt-1 truncate">{platformData.account.username}</p>
+                  <p className="text-sm font-bold text-text-primary mt-1 truncate">{username}</p>
                 </div>
                 <div className="bg-surface-2 rounded-xl p-4">
-                  <p className="text-[11px] text-text-muted font-medium uppercase tracking-wide">Posts</p>
-                  <p className="text-sm font-bold text-text-primary mt-1">{platformData.account.posts_count}</p>
+                  <p className="text-[11px] text-text-muted font-medium uppercase tracking-wide">Plataforma ID</p>
+                  <p className="text-sm font-bold text-text-primary mt-1 truncate">{platformData.platformUserId || accountId || '—'}</p>
                 </div>
                 <div className="bg-surface-2 rounded-xl p-4">
-                  <p className="text-[11px] text-text-muted font-medium uppercase tracking-wide">Conectado</p>
+                  <p className="text-[11px] text-text-muted font-medium uppercase tracking-wide">Token</p>
                   <p className="text-sm font-bold text-text-primary mt-1">
-                    {platformData.account.created_at
-                      ? new Date(platformData.account.created_at).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })
+                    {createdAt
+                      ? new Date(createdAt).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })
                       : '—'}
                   </p>
                 </div>
@@ -121,7 +130,7 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
               {/* Actions */}
               <div className="flex gap-2">
                 <a
-                  href={config.oauthPath}
+                  href={`/api/v1/accounts/auth/${platformData.platform}`}
                   className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-neon-green-dim text-neon-green rounded-xl text-sm font-semibold hover:bg-neon-green/20 transition-all"
                 >
                   <RefreshCw size={14} /> Reconectar
@@ -138,7 +147,7 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
             <div className="text-center py-8">
               <p className="text-sm text-text-secondary mb-4">No tenés {config.label} conectado</p>
               <a
-                href={config.oauthPath}
+                href={`/api/v1/accounts/auth/${platformData.platform}`}
                 className={`inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r ${config.gradient} ${platformData.platform === 'tiktok' ? 'text-black' : 'text-white'} rounded-xl text-sm font-bold hover:shadow-lg transition-all`}
               >
                 <ExternalLink size={16} /> Conectar {config.label}
@@ -165,7 +174,7 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
             <Icon size={20} className={platformData.platform === 'tiktok' ? 'text-black' : 'text-white'} />
           </div>
           {isConnected ? (
-            <TokenBadge expired={platformData.account.expired} expires_soon={platformData.account.expires_soon} />
+            <TokenBadge expired={expired} expires_soon={expires_soon} />
           ) : (
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-3 text-text-muted text-[10px] font-bold">
               Desconectado
@@ -180,16 +189,16 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
           <div className="mt-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="text-text-muted">Usuario</span>
-              <span className="font-semibold text-text-primary truncate ml-2">{platformData.account.username}</span>
+              <span className="font-semibold text-text-primary truncate ml-2">{username}</span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-text-muted">Posts</span>
-              <span className="font-semibold text-text-primary">{platformData.account.posts_count}</span>
+              <span className="text-text-muted">Estado</span>
+              <span className="font-semibold text-neon-green text-xs">Activo</span>
             </div>
 
             <div className="flex gap-2 pt-2">
               <a
-                href={config.oauthPath}
+                href={`/api/v1/accounts/auth/${platformData.platform}`}
                 className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 bg-neon-green-dim text-neon-green rounded-lg text-[11px] font-semibold hover:bg-neon-green/20 transition-all"
               >
                 <RefreshCw size={11} /> Reconectar
@@ -205,7 +214,7 @@ export default function AccountCard({ platformData, variant = 'compact', onDisco
         ) : (
           <div className="mt-3">
             <a
-              href={config.oauthPath}
+              href={`/api/v1/accounts/auth/${platformData.platform}`}
               className={`flex items-center justify-center gap-2 w-full px-4 py-2 bg-gradient-to-r ${config.gradient} ${platformData.platform === 'tiktok' ? 'text-black' : 'text-white'} rounded-xl text-xs font-semibold hover:shadow-lg transition-all`}
             >
               <ExternalLink size={13} /> Conectar

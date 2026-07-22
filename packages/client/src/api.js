@@ -15,7 +15,8 @@ export async function fetchAccountData(platform) {
 export async function fetchPosts() {
   const res = await fetch(`${API_BASE}/posts`)
   if (!res.ok) throw new Error('Failed to fetch posts')
-  return res.json()
+  const json = await res.json()
+  return json.data
 }
 
 export async function createPost(data) {
@@ -56,7 +57,8 @@ export async function schedulePost(id, scheduledAt) {
 export async function fetchAccounts() {
   const res = await fetch(`${API_BASE}/accounts/platforms`)
   if (!res.ok) throw new Error('Failed to fetch accounts')
-  return res.json()
+  const json = await res.json()
+  return json.data
 }
 
 export async function deleteAccount(id) {
@@ -98,5 +100,6 @@ export async function fetchCalendar(start, end) {
   if (end) params.set('end', end)
   const res = await fetch(`${API_BASE}/calendar?${params}`)
   if (!res.ok) throw new Error('Failed to fetch calendar')
-  return res.json()
+  const json = await res.json()
+  return json.data
 }

@@ -8,7 +8,7 @@ const platformConfig = {
 }
 
 export default function AccountFilter({ accounts, selected, onSelect, summary }) {
-  const platforms = ['all', ...accounts.map(a => a.platform)]
+  const platforms = ['all', ...new Set(accounts.map(a => a.platform))]
 
   return (
     <div className="flex items-center justify-between flex-wrap gap-4">
@@ -32,7 +32,7 @@ export default function AccountFilter({ accounts, selected, onSelect, summary })
               <span className="hidden sm:inline">{config.label}</span>
               {p !== 'all' && (
                 <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-3 text-text-muted">
-                  {accounts.find(a => a.platform === p)?.stats?.total_videos || 0}
+                  {accounts.find(a => a.platform === p)?.stats?.total_videos || accounts.find(a => a.platform === p)?.stats?.videos || 0}
                 </span>
               )}
             </button>
@@ -42,6 +42,8 @@ export default function AccountFilter({ accounts, selected, onSelect, summary })
 
       <div className="hidden md:flex items-center gap-4 text-xs text-text-muted">
         <span>{summary.total_accounts} cuenta{summary.total_accounts !== 1 ? 's' : ''} conectada{summary.total_accounts !== 1 ? 's' : ''}</span>
+        <span className="w-1 h-1 rounded-full bg-border" />
+        <span>{formatNumber(summary.total_followers)} seguidores</span>
         <span className="w-1 h-1 rounded-full bg-border" />
         <span>{formatNumber(summary.total_views)} vistas totales</span>
       </div>

@@ -30,6 +30,18 @@ export interface InstagramPublishResponse {
   permalink: string;
 }
 
+export interface InstagramMediaListItem {
+  id: string;
+  caption: string;
+  mediaType: string;
+  mediaUrl: string;
+  thumbnailUrl: string;
+  permalink: string;
+  timestamp: string;
+  likes: number;
+  comments: number;
+}
+
 // ============================================================================
 // Instagram API Client
 // ============================================================================
@@ -44,7 +56,7 @@ export class InstagramClient extends BaseApiClient {
     });
   }
 
-  async getChannelInfo(): Promise<ApiResponse<InstagramAccountInfo>> {
+  async getChannelInfo(igUserId: string): Promise<ApiResponse<InstagramAccountInfo>> {
     const response = await this.get<{
       id: string;
       name: string;
@@ -53,7 +65,7 @@ export class InstagramClient extends BaseApiClient {
       profile_picture_url: string;
       followers_count: number;
       media_count: number;
-    }>('/me', {
+    }>(`/${igUserId}`, {
       fields: 'id,name,username,biography,profile_picture_url,followers_count,media_count',
     });
 
@@ -132,5 +144,38 @@ export class InstagramClient extends BaseApiClient {
         commentsCount: response.data.comments_count,
       },
     };
+  }
+
+  async listRecentMedia(userId: string, limit: number = 20): Promise<ApiResponse<InstagramMediaListItem[]>> {
+    const response = await this.get<{
+      data: Array<{
+        id: string;
+        caption: string;
+        media_type: string;
+        media_url: string;
+        thumbnail_url?: string;
+        permalink: string;
+        timestamp: string;
+        like_count: number;
+        comments_count: number;
+      }>;
+    }>(`/${userId}/media`, {
+      fields: 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count',
+      limit,
+    });
+
+    const media: InstagramMediaListItem[] = (response.data.data ?? []).map(m => ({
+      id: m.id,
+      caption: m.caption ?? '',
+      mediaType: m.media_type,
+      mediaUrl: m.media_url,
+      thumbnailUrl: m.thumbnail_url ?? m.media_url,
+      permalink: m.permalink,
+      timestamp: m.timestamp,
+      likes: m.like_count ?? 0,
+      comments: m.comments_count ?? 0,
+    }));
+
+    return { ...response, data: media };
   }
 }

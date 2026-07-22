@@ -29,6 +29,17 @@ export interface YouTubeVideoResponse {
   };
 }
 
+export interface YouTubeVideoListItem {
+  id: string;
+  title: string;
+  thumbnail: string;
+  publishedAt: string;
+  views: number;
+  likes: number;
+  comments: number;
+  duration: string;
+}
+
 export interface YouTubeUploadResponse {
   id: string;
   snippet: {
@@ -150,5 +161,57 @@ export class YouTubeClient extends BaseApiClient {
       ...response,
       data: video,
     };
+  }
+
+  async listRecentVideos(maxResults: number = 10): Promise<ApiResponse<YouTubeVideoListItem[]>> {
+    const searchResponse = await this.get<{
+      items: Array<{ id: { videoId: string } }>;
+    }>('/search', {
+      part: 'snippet',
+      forMine: 'true',
+      type: 'video',
+      order: 'date',
+      maxResults,
+    });
+
+    const videoIds = searchResponse.data.items.map(item => item.id.videoId).join(',');
+    if (!videoIds) {
+      return { ...searchResponse, data: [] };
+    }
+
+    const videosResponse = await this.get<{
+      items: Array<{
+        id: string;
+        snippet: {
+          title: string;
+          publishedAt: string;
+          thumbnails: Record<string, { url: string }>;
+        };
+        statistics: {
+          viewCount: string;
+          likeCount: string;
+          commentCount: string;
+        };
+        contentDetails: {
+          duration: string;
+        };
+      }>;
+    }>('/videos', {
+      part: 'snippet,statistics,contentDetails',
+      id: videoIds,
+    });
+
+    const videos: YouTubeVideoListItem[] = videosResponse.data.items.map(v => ({
+      id: v.id,
+      title: v.snippet.title,
+      thumbnail: v.snippet.thumbnails.medium?.url ?? v.snippet.thumbnails.default?.url ?? '',
+      publishedAt: v.snippet.publishedAt,
+      views: Number(v.statistics.viewCount ?? 0),
+      likes: Number(v.statistics.likeCount ?? 0),
+      comments: Number(v.statistics.commentCount ?? 0),
+      duration: v.contentDetails.duration,
+    }));
+
+    return { ...videosResponse, data: videos };
   }
 }

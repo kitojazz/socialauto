@@ -25,7 +25,7 @@ export const PlatformRegistry = {
     authUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
     tokenUrl: 'https://oauth2.googleapis.com/token',
     apiBaseUrl: 'https://www.googleapis.com/youtube/v3',
-    scopes: ['https://www.googleapis.com/auth/youtube.upload'],
+    scopes: ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly'],
     tokenLifetimeDays: 60,
   },
   instagram: {
@@ -35,12 +35,7 @@ export const PlatformRegistry = {
     authUrl: 'https://www.facebook.com/v25.0/dialog/oauth',
     tokenUrl: 'https://graph.facebook.com/v25.0/oauth/access_token',
     apiBaseUrl: 'https://graph.facebook.com/v25.0',
-    scopes: [
-      'instagram_business_basic',
-      'instagram_business_content_publish',
-      'pages_show_list',
-      'pages_read_engagement',
-    ],
+    scopes: ['instagram_basic', 'pages_show_list'],
     tokenLifetimeDays: 60,
   },
   tiktok: {
