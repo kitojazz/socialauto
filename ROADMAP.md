@@ -38,7 +38,7 @@ Lo que está hecho, lo que falta, y lo que viene.
 - [ ] Subir videos directamente desde la app a YouTube
 - [ ] Subir fotos y reels a Instagram
 - [ ] Programar publicaciones (elegir fecha y hora)
-- [ ] Calendario visual de publicaciones
+- [x] Calendario visual de publicaciones
 
 ### Biblioteca de videos
 - [ ] Explorar videos de tu computadora
@@ -46,7 +46,7 @@ Lo que está hecho, lo que falta, y lo que viene.
 - [ ] Preview de videos antes de publicar
 
 ### Editor de video con IA (local, gratis)
-- [ ] Generar guiones con Ollama (Qwen3, Gemma, Phi)
+- [x] Generar guiones con Ollama (Qwen3, Gemma, Phi)
 - [ ] Generar voz con Piper TTS (narración automática)
 - [ ] Transcribir audio con Whisper.cpp
 - [ ] Generar thumbnails con FLUX.1 Schnell
